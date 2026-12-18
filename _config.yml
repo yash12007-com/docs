@@ -1,0 +1,46 @@
+# Jekyll configuration for Yash12007 Docs
+title: Yash12007 Docs
+email: contact@yash12007.com
+description: >- # this means to ignore newlines until "baseurl:"
+  A centralised documentation system for all products, tools, and services built under the Yash12007 ecosystem.
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://docs.yash12007.com" # the base hostname & protocol for your site
+
+# Author / social
+author:
+  name: Yash Bodhe
+  url: https://yashbodhe.link
+  github: Yash12007
+  twitter: _Yash12007_
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+theme: null
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+# Collections
+collections:
+  docs:
+    output: true
+    permalink: /:collection/:name/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "docs"
+    values:
+      layout: "default"
+      section: "docs"
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/
+  - .git/
+  - README.md

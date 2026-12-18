@@ -1,0 +1,53 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+{% if page.seo_title %}
+  <title>{{ page.seo_title }} | Yash12007 Docs</title>
+{% else %}
+  <title>{{ page.title }} | Yash12007 Docs</title>
+{% endif %}
+
+<meta name="author" content="Yash Bodhe, Yash12007">
+<meta name="robots" content="index, follow">
+
+{% if page.description %}
+<meta name="description" content="{{ page.description }}">
+{% else %}
+<meta name="description" content="{{ site.description }}">
+{% endif %}
+
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+{% if page.image %}
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ page.title }} | Yash12007 Docs">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:image" content="{{ page.image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:site_name" content="Yash12007 Docs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="{{ site.url }}{{ page.url }}">
+<meta name="twitter:title" content="{{ page.title }} | Yash12007 Docs">
+<meta name="twitter:description" content="{{ page.description | default: site.description }}">
+<meta name="twitter:image" content="{{ page.image }}">
+{% endif %}
+
+<link rel="shortcut icon" href="https://www.yash12007.com/favicon.ico" type="image/x-icon">
+<link rel="manifest" href="{{ site.url }}/manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="Yash12007 Docs">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+
+<link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+
+{% if page.json_ld %}
+<script type="application/ld+json">
+{{ page.json_ld }}
+</script>
+{% endif %}
