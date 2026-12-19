@@ -34,6 +34,14 @@ jobs:
           cache: 'pip'
           cache-dependency-path: requirements.txt
 
+      - name: Cache Argos Translate packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate/packages
+          key: argos-packages-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            argos-packages-${{ runner.os }}-
+
       - name: Install Argos Translate dependencies
         run: |
           sudo apt-get update
@@ -42,17 +50,21 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple -r requirements.txt
 
       - name: Pre-download Argos Translate packages
         run: |
           python3 -c "
 import argostranslate.package
 argostranslate.package.update_package_index()
+installed = {(p.from_code, p.to_code) for p in argostranslate.package.get_installed_packages()}
 packages = argostranslate.package.get_available_packages()
 target_langs = ['hi', 'ja', 'fr', 'de', 'es', 'pt', 'zh', 'ko']
 for pkg in packages:
     if pkg.from_code == 'en' and pkg.to_code in target_langs:
+        if (pkg.from_code, pkg.to_code) in installed:
+            print(f'Skipping en -> {pkg.to_code} (already installed)')
+            continue
         print(f'Downloading en -> {pkg.to_code}...')
         path = pkg.download()
         argostranslate.package.install_from_path(path)
@@ -62,6 +74,7 @@ for pkg in packages:
       - name: Build Jekyll site with translations
         run: |
           python3 scripts/build_translations.py
+        timeout-minutes: 15
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
