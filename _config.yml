@@ -44,3 +44,26 @@ exclude:
   - vendor/
   - .git/
   - README.md
+  - scripts/
+  - requirements.txt
+  - .venv/
+
+languages:
+  - code: en
+    name: English
+  - code: hi
+    name: Hindi
+  - code: ja
+    name: Japanese
+  - code: fr
+    name: French
+  - code: de
+    name: German
+  - code: es
+    name: Spanish
+  - code: pt
+    name: Portuguese
+  - code: zh-CN
+    name: Chinese (Simplified)
+  - code: ko
+    name: Korean

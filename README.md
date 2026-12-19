@@ -60,6 +60,30 @@ This repository is deployed via:
 - CDN / static hosting (Vercel / custom server / Nginx setup)
 - Automatic updates via GitHub push workflow (if enabled)
 
+## 🌐 Localized builds
+
+The site can be generated in English and the following Argos Translate locales:
+Hindi (`hi`), Japanese (`ja`), French (`fr`), German (`de`),
+Spanish (`es`), Portuguese (`pt`), Chinese Simplified (`zh-CN`), and Korean (`ko`).
+
+Install the Python dependency and build all locale variants with:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/build_translations.py
+```
+
+The build creates locale-prefixed static paths under `_site`, for example
+`/hi/`, `/fr/sera/`, and `/zh-CN/metrica/`. Argos language packages are downloaded
+and installed on the first build.
+
+Preview the generated static site with:
+
+```sh
+make serve
+```
+
 ---
 
 ## 👤 Author
