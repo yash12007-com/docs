@@ -85,7 +85,7 @@ Preview the generated static site with:
 make serve
 ```
 
-GitHub Pages deployment is handled by `.github/workflows/pages.yml`. In the
+GitHub Pages deployment is handled by `.github/workflows/deploy.yml`. In the
 repository's **Settings → Pages**, set the build and deployment source to
 **GitHub Actions**. Each push to `main` builds the locale pages before publishing
 the `_site` artifact.
