@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
-<loc>http://localhost:4000/certifications/</loc>
+<loc>https://docs.yash12007.com/certifications/</loc>
 </url>
 <url>
-<loc>http://localhost:4000/documentation/</loc>
+<loc>https://docs.yash12007.com/documentation/</loc>
 </url>
 <url>
-<loc>http://localhost:4000/</loc>
+<loc>https://docs.yash12007.com/</loc>
 </url>
 <url>
-<loc>http://localhost:4000/metrica/</loc>
+<loc>https://docs.yash12007.com/metrica/</loc>
 </url>
 <url>
-<loc>http://localhost:4000/paradise/</loc>
+<loc>https://docs.yash12007.com/paradise/</loc>
 </url>
 <url>
-<loc>http://localhost:4000/sera/</loc>
+<loc>https://docs.yash12007.com/sera/</loc>
 </url>
 </urlset>

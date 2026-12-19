@@ -70,6 +70,7 @@ Install the Python dependency and build all locale variants with:
 
 ```sh
 python3 -m venv .venv
+.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple torch==2.7.1+cpu
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/build_translations.py
 ```
@@ -83,6 +84,11 @@ Preview the generated static site with:
 ```sh
 make serve
 ```
+
+GitHub Pages deployment is handled by `.github/workflows/pages.yml`. In the
+repository's **Settings → Pages**, set the build and deployment source to
+**GitHub Actions**. Each push to `main` builds the locale pages before publishing
+the `_site` artifact.
 
 ---
 
