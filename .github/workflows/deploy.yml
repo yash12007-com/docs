@@ -26,7 +26,6 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
-          cache-version: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
