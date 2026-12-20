@@ -26,6 +26,18 @@
       "description": "Certificates and verification resources from the Yash12007 ecosystem.",
       "category": "Resources",
       "path": "certifications/"
+    },
+    {
+      "title": "Whirlsen",
+      "description": "Whirlsen is a lightweight mobile application that bundles essential developer utilities into a single, minimalist interface. Designed for programmers, software developers, and tech enthusiasts, it eliminates the need for multiple clunky apps.",
+      "category": "Mobile App",
+      "path": "whirlsen/"
+    },
+    {
+      "title": "Yash12007 Docs",
+      "description": "Yash12007 Docs is a centralised documentation website developed by Yash12007. It brings together the detailed information of all projects, products, websites, services, and more.",
+      "category": "Introduction",
+      "path": "introduction/"
     }
   ]
 }

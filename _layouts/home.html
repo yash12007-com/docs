@@ -11,5 +11,72 @@
   </main>
 
   {% include footer.html %}
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('site-search');
+      var datalist = document.getElementById('article-list');
+      if (!searchInput || !datalist) return;
+
+      var options = [];
+
+      fetch('{{ "/docs.json" | relative_url }}')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          var docs = data.docs || [];
+          datalist.innerHTML = '';
+          docs.forEach(function (doc) {
+            var value = doc.title + ' — ' + (doc.category || '');
+            var opt = document.createElement('option');
+            opt.value = value;
+            opt.setAttribute('data-path', doc.path || '');
+            opt.textContent = value;
+            datalist.appendChild(opt);
+            options.push(opt);
+          });
+        })
+        .catch(function () {
+          datalist.innerHTML = '<option value="No articles available">';
+        });
+
+      function selectArticle(path) {
+        if (path) {
+          window.location.pathname = path;
+        }
+      }
+
+      searchInput.addEventListener('change', function () {
+        var value = this.value;
+        for (var i = 0; i < options.length; i++) {
+          if (options[i].value === value) {
+            selectArticle(options[i].getAttribute('data-path'));
+            break;
+          }
+        }
+      });
+
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var value = this.value;
+          for (var i = 0; i < options.length; i++) {
+            if (options[i].value === value) {
+              selectArticle(options[i].getAttribute('data-path'));
+              break;
+            }
+          }
+        }
+      });
+
+      // Clicking a datalist option navigates
+      datalist.addEventListener('click', function (e) {
+        var opt = e.target.closest('option');
+        if (opt) {
+          selectArticle(opt.getAttribute('data-path'));
+        }
+      });
+    })();
+  </script>
+</body>
 </body>
 </html>

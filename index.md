@@ -6,7 +6,7 @@ seo_title: Yash12007 Docs — Product Documentation & Business Information
 permalink: /
 image: https://www.yash12007.com/192x192.png
 ---
-
+<img src="https://www.yash12007.com/192x192.png" alt="Yash12007 Logo" width="120" height="120" style="box-shadow: 0 0 10px 1px #2223; border-radius:10px;" loading="lazy" />
 <h1 class="gradient-heading">Welcome to Yash12007 Docs</h1>
 
 <span class="gradient-badge">Light & Simple Design</span>
@@ -45,6 +45,20 @@ Each product page explains what the product does, who it is for, how it works, a
   <h2>Certifications</h2>
   <p>Official business registration and compliance records for Yash12007, including government MSME registration and business identification numbers.</p>
   <a href="/certifications/">Read the certifications page &rarr;</a>
+</article>
+
+<article class="doc-card">
+  <span class="gradient-badge">Mobile App</span>
+  <h2>Whirlsen</h2>
+  <p>Whirlsen is a lightweight mobile application that bundles essential developer utilities. Designed for programmers, software developers, and tech enthusiasts, it eliminates the need for multiple clunky apps.</p>
+  <a href="/whirlsen/">Read the whirlsen page &rarr;</a>
+</article>
+
+<article class="doc-card">
+  <span class="gradient-badge">Introduction</span>
+  <h2>Yash12007 Docs</h2>
+  <p>Yash12007 Docs is a centralised documentation website developed by Yash12007. It brings together the detailed information of all projects, products, websites, services, and more.</p>
+  <a href="/introduction/">Read the Docs page &rarr;</a>
 </article>
 
 </div>

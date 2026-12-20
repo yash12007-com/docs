@@ -16,25 +16,25 @@
 <meta name="description" content="Sera Antivirus is a Windows security application that protects computers from malware, ransomware, trojans, and other threats. Learn about its features, system requirements, pricing, and where to download it.">
 
 
-<link rel="canonical" href="https://docs.yash12007.com/sera/">
+<link rel="canonical" href="http://localhost:4000/sera/">
 
 
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://docs.yash12007.com/sera/">
+<meta property="og:url" content="http://localhost:4000/sera/">
 <meta property="og:title" content="Sera Antivirus — Security Software for Windows | Yash12007 Docs">
 <meta property="og:description" content="Sera Antivirus is a Windows security application that protects computers from malware, ransomware, trojans, and other threats. Learn about its features, system requirements, pricing, and where to download it.">
 <meta property="og:image" content="https://www.yash12007.com/Sera/Sera.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:site_name" content="Yash12007 Docs">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://docs.yash12007.com/sera/">
+<meta name="twitter:url" content="http://localhost:4000/sera/">
 <meta name="twitter:title" content="Sera Antivirus — Security Software for Windows | Yash12007 Docs">
 <meta name="twitter:description" content="Sera Antivirus is a Windows security application that protects computers from malware, ransomware, trojans, and other threats. Learn about its features, system requirements, pricing, and where to download it.">
 <meta name="twitter:image" content="https://www.yash12007.com/Sera/Sera.png">
 
 
 <link rel="shortcut icon" href="https://www.yash12007.com/favicon.ico" type="image/x-icon">
-<link rel="manifest" href="https://docs.yash12007.com/manifest.json">
+<link rel="manifest" href="http://localhost:4000/manifest.json">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="Yash12007 Docs">
 
@@ -86,6 +86,11 @@
     <div class="nav-logo-zone" translate="no">
       <img src="https://www.yash12007.com/192x192.png" alt="Yash12007 Logo" width="30" height="30">
       <span style="font-weight: 800; letter-spacing: 0.05em;">Yash12007 | Docs</span>
+    </div>
+    <div class="nav-search">
+      <label for="site-search" class="visually-hidden">Search articles</label>
+      <input type="search" id="site-search" name="site-search" list="article-list" placeholder="Search articles…" autocomplete="off" aria-label="Search articles">
+      <datalist id="article-list"></datalist>
     </div>
     <details class="language-switcher">
       <label>Language</label>
@@ -269,5 +274,72 @@
   <p class="copyright-text">&copy; 2026 Yash12007. All Rights Reserved.</p>
 </footer>
 
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('site-search');
+      var datalist = document.getElementById('article-list');
+      if (!searchInput || !datalist) return;
+
+      var options = [];
+
+      fetch('/docs.json')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          var docs = data.docs || [];
+          datalist.innerHTML = '';
+          docs.forEach(function (doc) {
+            var value = doc.title + ' — ' + (doc.category || '');
+            var opt = document.createElement('option');
+            opt.value = value;
+            opt.setAttribute('data-path', doc.path || '');
+            opt.textContent = value;
+            datalist.appendChild(opt);
+            options.push(opt);
+          });
+        })
+        .catch(function () {
+          datalist.innerHTML = '<option value="No articles available">';
+        });
+
+      function selectArticle(path) {
+        if (path) {
+          window.location.pathname = path;
+        }
+      }
+
+      searchInput.addEventListener('change', function () {
+        var value = this.value;
+        for (var i = 0; i < options.length; i++) {
+          if (options[i].value === value) {
+            selectArticle(options[i].getAttribute('data-path'));
+            break;
+          }
+        }
+      });
+
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var value = this.value;
+          for (var i = 0; i < options.length; i++) {
+            if (options[i].value === value) {
+              selectArticle(options[i].getAttribute('data-path'));
+              break;
+            }
+          }
+          // If no exact match, try partial match or just do nothing
+        }
+      });
+
+      // Clicking a datalist option navigates
+      datalist.addEventListener('click', function (e) {
+        var opt = e.target.closest('option');
+        if (opt) {
+          selectArticle(opt.getAttribute('data-path'));
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
